@@ -47,4 +47,13 @@ if (written !== ENTRY) {
 if (written.length < 1 || written.length > 180 || written.includes("\n") || written.includes("\r") || written.trim().length === 0) {
   throw new Error("verification failed: entry.txt fails the gate");
 }
+if (written.split(/\s+/).length > 25) {
+  throw new Error("verification failed: entry.txt exceeds 25 words");
+}
+if (written !== written.trim()) {
+  throw new Error("verification failed: entry.txt has leading or trailing spaces");
+}
+if (!/stars?\.$/.test(written)) {
+  throw new Error("verification failed: entry.txt does not close with a star rating");
+}
 console.log(`Wrote ${written.length} characters to ${outPath}`);
